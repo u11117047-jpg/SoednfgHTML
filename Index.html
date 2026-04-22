@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>網頁總覽</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        /* 基礎樣式 */
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: #000; color: #f1d279; 
+            font-family: 'Noto Serif TC', serif; 
+            overflow-x: hidden; min-height: 100vh;
+        }
+
+        /* 頂部 Header */
+        .app-header {
+            width: 100%; height: 50px; background: #000; border-bottom: 1px solid #8e6d13;
+            display: flex; align-items: center; justify-content: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .back-btn { position: absolute; left: 15px; color: #f1d279; font-size: 14px; cursor: pointer; display: none; }
+
+        .container { width: 88%; max-width: 400px; margin: 0 auto; padding: 40px 0; position: relative; z-index: 10; }
+
+        /* 頁面切換動畫 */
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-size: 22px; font-weight: 900; letter-spacing: 4px; margin-bottom: 40px; text-align: center; }
+
+        /* 華麗雙線按鈕 */
+        .magic-card {
+            display: block; width: 100%; text-decoration: none; background: #050505;
+            padding: 22px 15px; margin-bottom: 20px; position: relative; border: 1px solid #8e6d13;
+            text-align: center; cursor: pointer;
+        }
+        .magic-card::after { content: ""; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px; border: 0.5px solid rgba(241, 210, 121, 0.4); }
+        .magic-card:active { transform: scale(0.98); filter: brightness(1.3); }
+
+        .btn-title { display: block; font-size: 17px; font-weight: 600; color: #f1d279; letter-spacing: 2px; }
+        .sub-text { display: block; font-size: 11px; color: #8e6d13; margin-top: 6px; }
+
+        /* 福利分頁的大網格排版 */
+        .benefit-grid { display: flex; flex-direction: column; gap: 20px; }
+        .benefit-item {
+            height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 1px solid #8e6d13; background: rgba(15, 15, 15, 0.8); position: relative;
+        }
+        .benefit-item .icon { font-size: 24px; margin-bottom: 10px; }
+
+        .footer { margin-top: 60px; padding-bottom: 40px; text-align: center; font-size: 12px; color: rgba(142, 109, 19, 0.6); }
+    </style>
+</head>
+<body>
+
+    <div class="app-header">
+        <div id="backBtn" class="back-btn" onclick="showPage('home')">〈 返回</div>
+        <div class="title" id="headerTitle">PORTAL</div>
+    </div>
+
+    <div class="container">
+        
+        <div id="home" class="page active">
+            <h1>網頁總覽</h1>
+            <div class="link-wrapper">
+                <a href="https://introductionsoenfg.netlify.app/" class="magic-card">
+                    <span class="btn-title">👉🏻 臺北酒店名詞介紹 🔥</span>
+                    <span class="sub-text">新人必看！快速上手指南</span>
+                </a>
+                <a href="https://namemadebythreadsoednfg.netlify.app/" class="magic-card">
+                    <span class="btn-title">藝名取名器</span>
+                    <span class="sub-text">日後會再更新功能以及排錯</span>
+                </a>
+                <div class="magic-card" onclick="showPage('benefit')">
+                    <span class="btn-title">公司福利：醫美 & 住宿</span>
+                    <span class="sub-text">點擊查看詳細福利內容</span>
+                </div>
+                <a href="https://otherjjob.netlify.app/" class="magic-card">
+                    <span class="btn-title">其他工作資訊</span>
+                    <span class="sub-text">荷官、陸抖直播MCN、傳播飯局…</span>
+                </a>
+                <div class="magic-card" style="opacity:0.3; pointer-events:none;">
+                    <span class="btn-title">其他按鈕 待開放….</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="benefit" class="page">
+            <h1>公司福利項目</h1>
+            <div class="benefit-grid">
+                <a href="https://ymthreadsoednfg.netlify.app/" class="magic-card benefit-item">
+                    <div class="icon">💉</div>
+                    <span class="btn-title">醫美項目報價</span>
+                    <span class="sub-text">專屬公司優惠價格表</span>
+                </a>
+                <a href="https://soednfgdormitory.netlify.app" class="magic-card benefit-item">
+                    <div class="icon">🛌</div>
+                    <span class="btn-title">宿舍規劃資訊</span>
+                    <span class="sub-text">有電梯、警衛的安全住所</span>
+                </a>
+                <div class="magic-card benefit-item" style="opacity: 0.5;">
+                    <div class="icon">✨</div>
+                    <span class="btn-title">更多福利內容</span>
+                    <span class="sub-text">COMING SOON</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Thread: 狂抽客人嫩聢 soednfg 👈🏻<br>
+            ig: 晚點弄<br>
+            日後會再更新功能與排錯（最近有點忙(｡ ́︿ ̀｡)）
+        </div>
+    </div>
+
+    <script>
+        // 頁面切換邏輯
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            const backBtn = document.getElementById('backBtn');
+            const headerTitle = document.getElementById('headerTitle');
+
+            if (pageId === 'benefit') {
+                backBtn.style.display = 'block';
+                headerTitle.innerText = 'BENEFITS';
+            } else {
+                backBtn.style.display = 'none';
+                headerTitle.innerText = 'PORTAL';
+            }
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
